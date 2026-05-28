@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dd. — Product Designer & Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&family=Jacques+Francois+Shadow&display=swap" rel="stylesheet" />
+  <style>
+/* ═══════════════════════════════════════════════════
+   CSS VARIABLES & RESET
+═══════════════════════════════════════════════════ */
+:root {
+  --bg-primary:       #0a0a0b;
+  --bg-nav:           #19191d;
+  --bg-card:          rgba(38, 35, 86, 0.3);
+  --bg-card-border:   rgba(255, 255, 255, 0.1);
+  --bg-form:          #161616;
+  --bg-input:         #0a0a0a;
+  --bg-form-btn:      #9359ff;
+  --accent-purple:    #9359ff;
+  --accent-violet:    #7049ba;
+  --accent-dark-violet: #843dc0;
+  --text-white:       #ffffff;
+  --text-muted:       rgba(255, 255, 255, 0.5);
+  --text-black:       #000000;
+  --border-light:     rgba(255, 255, 255, 0.2);
+  --shadow-hero:      0px 0px 42px 0px rgba(221, 218, 255, 0.33);
+  --shadow-nav:       0px 10px 31px 0px rgba(0, 0, 0, 0.59);
+  --radius-card:      22px;
+  --radius-project:   32px;
+  --radius-btn:       19px;
+  --radius-form:      28px;
+  --radius-input:     10px;
+  --font-display:     'Bricolage Grotesque', sans-serif;
+  --font-body:        'Inter', sans-serif;
+  --font-mono:        'Roboto Mono', monospace;
+  --font-logo:        'Jacques Francois Shadow', serif;
+  --transition:       0.3s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul { list-style: none; }
+
+/* ═══════════════════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════════════════ */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+[data-animate].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════
+   REUSABLE TYPOGRAPHY
+═══════════════════════════════════════════════════ */
+.section-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-white);
+  margin-bottom: 20px;
+}
+
+.section-eyebrow-accent {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-purple);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  color: var(--text-white);
+  text-transform: capitalize;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-white);
+  max-width: 780px;
+  margin-bottom: 48px;
+  text-transform: capitalize;
+}
+
+.section-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 45px;
+}
+
+/* ═══════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-purple);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: capitalize;
+  height: 50px;
+  padding: 0 28px;
+  border-radius: 13px;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.btn-primary:hover {
+  background: #a870ff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(147, 89, 255, 0.35);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  background: rgba(255,255,255,0.1);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: capitalize;
+  height: 50px;
+  padding: 0 22px;
+  border-radius: 13px;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateY(-2px);
+}
+.btn-ghost.btn-resume {
+  color: var(--accent-purple);
+}
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.btn-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #000;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: capitalize;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: var(--radius-btn);
+  white-space: nowrap;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-nav-cta:hover {
+  background: #e5e5e5;
+  transform: translateY(-1px);
+}
+
+.btn-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #000;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: capitalize;
+  height: 40px;
+  padding: 0 24px;
+  border-radius: var(--radius-btn);
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-view-all:hover {
+  background: #e5e5e5;
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════════ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg-nav);
+  box-shadow: var(--shadow-nav);
+  height: 90px;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-inner {
+  max-width: 1260px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 45px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-logo {
+  font-family: var(--font-logo);
+  font-size: 27px;
+  color: var(--accent-purple);
+  text-transform: capitalize;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-right: auto;
+  transition: opacity var(--transition);
+}
+.nav-logo:hover { opacity: 0.8; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-white);
+  text-transform: capitalize;
+  position: relative;
+  transition: color var(--transition);
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-purple);
+  transition: width var(--transition);
+}
+.nav-link:hover,
+.nav-link.active { color: var(--accent-purple); }
+.nav-link:hover::after,
+.nav-link.active::after { width: 100%; }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+}
+.nav-hamburger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--text-white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+/* ═══════════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════════ */
+.hero {
+  padding: 130px 0 60px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  max-width: 1260px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 45px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 640px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--text-white);
+  text-transform: capitalize;
+  padding: 0 20px;
+  height: 35px;
+  margin-bottom: 40px;
+}
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-purple);
+  flex-shrink: 0;
+}
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.4;
+  text-transform: capitalize;
+  margin-bottom: 28px;
+}
+.hero-heading-light {
+  font-weight: 300;
+  color: var(--text-white);
+}
+.hero-heading-bold {
+  font-weight: 700;
+  color: var(--accent-purple);
+  text-transform: uppercase;
+}
+
+.hero-sub {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-white);
+  text-transform: capitalize;
+  margin-bottom: 44px;
+}
+.hero-sub strong { font-weight: 700; }
+.hero-sub-accent { color: var(--accent-purple); font-weight: 700; }
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Hero Image */
+.hero-image-wrap {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero-image-card {
+  position: relative;
+  width: 376px;
+  height: 376px;
+  background: #1d1029;
+  border-radius: 48px 0 48px 0;
+  box-shadow: var(--shadow-hero);
+  overflow: hidden;
+}
+
+.hero-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero-floating-badge {
+  position: absolute;
+  left: -42px;
+  top: 68px;
+  z-index: 2;
+}
+.hfb-icon {
+  width: 80px;
+  height: 73px;
+  background: var(--accent-dark-violet);
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hfb-icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.hero-tag-bottom {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  border-radius: var(--radius-btn);
+  padding: 0 18px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.hero-tag-bottom span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #eef0ef;
+  letter-spacing: 0.5px;
+}
+
+.hero-figma-badge {
+  position: absolute;
+  bottom: -16px;
+  right: -16px;
+  width: 119px;
+  height: 119px;
+  background: rgba(29,16,40,0.4);
+  border-radius: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-figma-badge img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* ═══════════════════════════════════════════════════
+   SNAPSHOT / STATS
+═══════════════════════════════════════════════════ */
+.snapshot {
+  padding: 60px 0 80px;
+}
+
+.snapshot-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 45px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 18px 28px 22px;
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(112, 73, 186, 0.2);
+}
+
+.stat-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-white);
+  text-transform: capitalize;
+  line-height: 1.6;
+}
+.stat-value {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent-purple);
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.stat-sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ═══════════════════════════════════════════════════
+   PROJECTS (shared)
+═══════════════════════════════════════════════════ */
+.featured-projects,
+.graphic-projects {
+  padding: 70px 0 80px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-project);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(112, 73, 186, 0.25);
+}
+
+.project-card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  height: 280px;
+}
+.project-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.45s ease;
+}
+.project-card:hover .project-card-img {
+  transform: scale(1.04);
+}
+.project-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.55) 100%);
+}
+.graphic-overlay {
+  background: linear-gradient(to bottom, rgba(110,35,35,0.2) 0%, rgba(110,35,35,0.65) 100%);
+}
+.graphic-overlay-dark {
+  background: linear-gradient(to bottom, rgba(21,34,47,0.1) 0%, rgba(21,34,47,0.6) 100%);
+}
+
+.project-card-body {
+  padding: 20px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(112, 73, 186, 0.16);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--text-white);
+  height: 35px;
+  padding: 0 18px;
+  width: fit-content;
+  text-transform: capitalize;
+}
+.project-tag-filled {
+  background: var(--accent-violet);
+  font-weight: 500;
+  font-family: var(--font-mono);
+  color: #f0f1f2;
+}
+
+.project-card-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent-purple);
+  text-transform: capitalize;
+  line-height: 1.4;
+}
+.graphic-card .project-card-title {
+  color: var(--text-white);
+}
+
+.project-card-desc {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--text-white);
+  line-height: 1.65;
+  letter-spacing: 2px;
+  text-transform: capitalize;
+}
+.graphic-card .project-card-desc {
+  font-weight: 500;
+}
+
+.view-all-wrap {
+  margin-top: 36px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ═══════════════════════════════════════════════════
+   ABOUT SECTION
+═══════════════════════════════════════════════════ */
+.about {
+  padding: 70px 0 80px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 60px;
+}
+
+.about-title {
+  margin-bottom: 32px;
+}
+
+.about-location-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  min-height: 196px;
+}
+
+.about-location-icon {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.about-location-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.about-location-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent-purple);
+  text-transform: capitalize;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.about-location-desc {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--text-white);
+  line-height: 1.55;
+}
+
+.about-quote {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.55;
+  color: var(--text-white);
+  text-transform: capitalize;
+  margin-bottom: 28px;
+}
+.about-quote-accent {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--accent-violet);
+  text-transform: uppercase;
+  font-size: 32px;
+}
+
+.about-bio {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-white);
+  text-transform: capitalize;
+}
+.about-bio strong { font-weight: 700; }
+
+/* Info Cards */
+.info-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.info-card {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-card);
+  padding: 24px 26px;
+  min-height: 259px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+.info-card:hover {
+  border-color: var(--accent-violet);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(112, 73, 186, 0.2);
+}
+
+.info-card-icon-wrap {
+  position: relative;
+  width: 53px;
+  height: 53px;
+  margin-bottom: 14px;
+}
+.info-card-icon-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-violet);
+  opacity: 0.3;
+  border-radius: 12px;
+}
+.info-card-icon-wrap img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.info-card-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-white);
+  text-transform: capitalize;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.info-card-desc {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--text-white);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.info-card-num {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent-violet);
+  text-transform: capitalize;
+  margin-top: 18px;
+}
+
+/* ═══════════════════════════════════════════════════
+   CONTACT SECTION
+═══════════════════════════════════════════════════ */
+.contact {
+  padding: 70px 0 100px;
+}
+
+.contact-headline {
+  font-size: clamp(26px, 3.2vw, 30px);
+  max-width: 700px;
+}
+.contact-headline-accent {
+  color: var(--accent-violet);
+}
+.contact-desc {
+  max-width: 1157px;
+  text-transform: capitalize;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 434px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Left: Direct Contact */
+.contact-info {
+  padding-top: 12px;
+}
+
+.contact-direct-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--accent-violet);
+  text-transform: capitalize;
+  margin-bottom: 28px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+}
+.contact-item-link {
+  cursor: pointer;
+}
+
+.contact-item-icon {
+  width: 43px;
+  height: 43px;
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.contact-item-icon img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+}
+
+.contact-item-sublabel {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+  margin-bottom: 4px;
+}
+
+.contact-item-value {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--text-white);
+  transition: color var(--transition);
+}
+.contact-item-value:hover {
+  color: var(--accent-purple);
+}
+
+.contact-external-arrow {
+  margin-left: auto;
+  font-size: 20px;
+  color: var(--text-white);
+  opacity: 0.7;
+}
+
+.contact-divider {
+  height: 1px;
+  width: 404px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Right: Contact Form */
+.contact-form-wrap {
+  background: var(--bg-form);
+  border-radius: var(--radius-form);
+  padding: 42px 40px 50px;
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--text-white);
+  text-transform: capitalize;
+  line-height: 1.4;
+  margin-bottom: 36px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-label {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--accent-violet);
+  text-transform: capitalize;
+  line-height: 1.6;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  background: var(--bg-input);
+  border: none;
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.4);
+  outline: none;
+  transition: border var(--transition), color var(--transition);
+  width: 100%;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border: 1px solid var(--accent-violet);
+  color: rgba(255, 255, 255, 0.85);
+}
+.form-input:focus::placeholder,
+.form-textarea:focus::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.form-input {
+  height: 46px;
+  padding: 0 20px;
+}
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.select-wrap {
+  position: relative;
+}
+.form-select {
+  height: 46px;
+  padding: 0 20px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background: var(--bg-input);
+}
+.select-arrow {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  pointer-events: none;
+}
+.form-select option {
+  background: #1a1a1f;
+  color: #fff;
+}
+
+.form-textarea {
+  padding: 16px 20px;
+  resize: vertical;
+  min-height: 124px;
+  line-height: 1.6;
+}
+.form-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.btn-submit {
+  width: 100%;
+  height: 50px;
+  background: var(--accent-purple);
+  color: var(--text-white);
+  border: none;
+  border-radius: 13px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: capitalize;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  margin-top: 4px;
+}
+.btn-submit:hover {
+  background: #a870ff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(147, 89, 255, 0.35);
+}
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+.btn-loader {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-success {
+  background: rgba(112, 73, 186, 0.15);
+  border: 1px solid var(--accent-violet);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #c3a8ff;
+  text-align: center;
+}
+
+.form-error {
+  background: rgba(200, 50, 50, 0.12);
+  border: 1px solid rgba(200, 50, 50, 0.4);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #ff9494;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+.footer {
+  background: var(--bg-nav);
+  height: 155px;
+  display: flex;
+  align-items: center;
+}
+
+.footer-inner {
+  max-width: 1260px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 45px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo {
+  font-family: var(--font-logo);
+  font-size: 27px;
+  color: var(--accent-purple);
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+
+.footer-tagline {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-white);
+  text-transform: capitalize;
+  margin-left: 64px;
+  flex: 1;
+}
+
+.btn-go-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #000;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: capitalize;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: var(--radius-btn);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-go-top:hover {
+  background: #e5e5e5;
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — TABLET (max 1024px)
+═══════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image-card {
+    width: 300px;
+    height: 300px;
+  }
+
+  .hero-image-wrap {
+    display: none;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-divider {
+    width: 100%;
+  }
+
+  .info-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — MOBILE (max 768px)
+═══════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .section-inner,
+  .snapshot-inner,
+  .hero-inner,
+  .navbar-inner,
+  .footer-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Navbar */
+  .nav-hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 90px;
+    left: 0;
+    right: 0;
+    background: var(--bg-nav);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border-light);
+    z-index: 99;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-link {
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .btn-nav-cta {
+    display: none;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 110px 0 50px;
+    min-height: auto;
+  }
+  .hero-inner {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .hero-image-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .hero-image-card {
+    width: 280px;
+    height: 280px;
+  }
+  .hero-floating-badge {
+    left: -20px;
+    top: 40px;
+  }
+  .hero-heading {
+    font-size: 24px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Stats */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .stat-card {
+    padding: 14px 16px 18px;
+  }
+
+  /* Projects */
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* About */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .info-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-quote-accent {
+    font-size: 24px;
+  }
+
+  /* Contact */
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .contact-divider {
+    width: 100%;
+  }
+  .contact-form-wrap {
+    padding: 28px 20px 36px;
+    border-radius: 20px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* Footer */
+  .footer {
+    height: auto;
+    padding: 28px 0;
+  }
+  .footer-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-tagline {
+    margin-left: 12px;
+    flex: 1 0 100%;
+    order: 3;
+  }
+  .btn-go-top {
+    margin-left: auto;
+  }
+
+  /* Section spacing */
+  .featured-projects,
+  .graphic-projects,
+  .about,
+  .contact {
+    padding: 50px 0 60px;
+  }
+  .snapshot {
+    padding: 40px 0 60px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   MOBILE SMALL (max 480px)
+═══════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-heading {
+    font-size: 22px;
+  }
+  .section-title {
+    font-size: 28px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#home" class="nav-logo">Dd.</a>
+      <button class="nav-hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-nav-cta">Let's Talk <span class="arrow-icon">→</span></a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <!-- Left Content -->
+      <div class="hero-content" data-animate="fade-up">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Product Designer &amp; Graphic Designer
+        </div>
+
+        <h1 class="hero-heading">
+          <span class="hero-heading-light">Designing</span>
+          <span class="hero-heading-bold"> DIGITAL EXPERIENCES</span>
+          <span class="hero-heading-light"> &amp;</span>
+          <span class="hero-heading-bold"> VISUAL IDENTITIES</span>
+          <span class="hero-heading-light"> that inspire.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Hi, I'm <strong>Devadharshini Periyasamy</strong> — a passionate Senior UI/UX and Visual Designer with
+          <strong class="hero-sub-accent">2+ years of experience crafting mobile apps, websites &amp; admin dashboards</strong>
+          for global brands. Specialised in building scalable design systems and delivering high-fidelity interfaces using research-driven and AI-assisted workflows.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="#" class="btn-ghost btn-resume">
+            <img src="https://www.figma.com/api/mcp/asset/6845dc1f-0505-41e7-9bbf-408e716020db" alt="" class="btn-icon" />
+            Resume
+          </a>
+          <a href="https://behance.net" target="_blank" rel="noopener" class="btn-ghost btn-behance">
+            <img src="https://www.figma.com/api/mcp/asset/7fda47dc-a013-4bd9-a2af-39b6c2ba4569" alt="" class="btn-icon" />
+            Behance
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Image -->
+      <div class="hero-image-wrap" data-animate="fade-up" data-delay="200">
+        <div class="hero-image-card">
+          <div class="hero-floating-badge">
+            <div class="hfb-icon">
+              <img src="https://www.figma.com/api/mcp/asset/f208769f-03ff-488f-830b-8478fd822755" alt="" />
+            </div>
+          </div>
+          <img src="https://www.figma.com/api/mcp/asset/240f3c7a-5e9c-4e4e-b4ac-2b3a7321e1ac" alt="Devadharshini Periyasamy" class="hero-portrait" />
+          <div class="hero-tag-bottom">
+            <span>Crafted for usability &amp; clarity</span>
+          </div>
+          <div class="hero-figma-badge">
+            <img src="https://www.figma.com/api/mcp/asset/9c8e82f1-75d5-4b74-8aa0-b82e0dc9b3ae" alt="Figma" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROFESSIONAL SNAPSHOT — STATS
+  ═══════════════════════════════════════════ -->
+  <section class="snapshot" id="snapshot">
+    <div class="snapshot-inner">
+      <p class="section-eyebrow">Professional SnapShot</p>
+      <div class="stats-grid">
+        <div class="stat-card" data-animate="fade-up" data-delay="0">
+          <p class="stat-label">Experience</p>
+          <p class="stat-value">2+ Years</p>
+          <p class="stat-sub">UI/UX &amp; GRAPHIC DESIGNER</p>
+        </div>
+        <div class="stat-card" data-animate="fade-up" data-delay="80">
+          <p class="stat-label">UI/UX Projects</p>
+          <p class="stat-value">15+ Projects</p>
+          <p class="stat-sub">WEB &amp; MOBILE INTERFACES</p>
+        </div>
+        <div class="stat-card" data-animate="fade-up" data-delay="160">
+          <p class="stat-label">Graphic Designs</p>
+          <p class="stat-value">20+ Projects</p>
+          <p class="stat-sub">BRANDING &amp; VISUAL WORKS</p>
+        </div>
+        <div class="stat-card" data-animate="fade-up" data-delay="240">
+          <p class="stat-label">Tools</p>
+          <p class="stat-value">20+ Tools</p>
+          <p class="stat-sub">PRO CREATIVE WORKFLOW</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FEATURED UI/UX PROJECTS
+  ═══════════════════════════════════════════ -->
+  <section class="featured-projects" id="projects">
+    <div class="section-inner">
+      <p class="section-eyebrow-accent">UI/UX Case Studies</p>
+      <h2 class="section-title">Featured UI/UX Projects</h2>
+      <p class="section-desc">A selection of website and mobile application designs focused on usability, visual clarity, and modern digital experiences.</p>
+
+      <div class="projects-grid">
+        <!-- Card 1: Mother Turtle -->
+        <div class="project-card" data-animate="fade-up" data-delay="0">
+          <div class="project-card-img-wrap">
+            <img src="https://www.figma.com/api/mcp/asset/240f3c7a-5e9c-4e4e-b4ac-2b3a7321e1ac" alt="Mother Turtle" class="project-card-img" />
+            <div class="project-card-overlay"></div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-tag">Mobile Application</div>
+            <p class="project-card-title">Mother Turtle</p>
+            <p class="project-card-desc">A thoughtful maternity care application designed to support mothers through a calm and intuitive experience.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Degos Plant Life -->
+        <div class="project-card" data-animate="fade-up" data-delay="120">
+          <div class="project-card-img-wrap">
+            <img src="https://www.figma.com/api/mcp/asset/a6d96b92-e4d7-4ba9-880d-1d7b3f977586" alt="Degos Plant Life" class="project-card-img" />
+            <div class="project-card-overlay"></div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-tag">Website Design</div>
+            <p class="project-card-title">Degos Plant Life</p>
+            <p class="project-card-desc">An elegant plant shopping experience blending nature-inspired visuals with a user-friendly interface.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       GRAPHIC DESIGNING PROJECTS
+  ═══════════════════════════════════════════ -->
+  <section class="graphic-projects">
+    <div class="section-inner">
+      <p class="section-eyebrow-accent">Graphic Designs Showcase</p>
+      <h2 class="section-title">Graphic Designing Projects</h2>
+      <p class="section-desc">A curated selection of branding, poster, and editorial design projects focused on visual identity and storytelling.</p>
+
+      <div class="projects-grid">
+        <!-- Card 1: Bespoke Mountain Bikes -->
+        <div class="project-card graphic-card" data-animate="fade-up" data-delay="0">
+          <div class="project-card-img-wrap">
+            <img src="https://www.figma.com/api/mcp/asset/8f7d6294-0151-4d03-b230-b2de5bc6dc1c" alt="Bespoke Mountain Bikes" class="project-card-img" />
+            <div class="project-card-overlay graphic-overlay"></div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-tag project-tag-filled">Brand Identity Design</div>
+            <p class="project-card-title">Bespoke Mountain Bikes</p>
+            <p class="project-card-desc">A bold and adventures logo identity designed for a custom mountain bike brand.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Dessert First -->
+        <div class="project-card graphic-card" data-animate="fade-up" data-delay="120">
+          <div class="project-card-img-wrap">
+            <img src="https://www.figma.com/api/mcp/asset/e16b474c-8830-4e59-a8c7-2bbf5589fe52" alt="Dessert First" class="project-card-img" />
+            <div class="project-card-overlay graphic-overlay-dark"></div>
+          </div>
+          <div class="project-card-body">
+            <div class="project-tag project-tag-filled">Editorial &amp; Magazine Design</div>
+            <p class="project-card-title">Dessert First</p>
+            <p class="project-card-desc">A modern cookbook magazine concept combining editorial layouts, branding &amp; culinary storytelling.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="view-all-wrap">
+        <a href="#" class="btn-view-all">View All Projects <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <!-- Left Column -->
+        <div class="about-left" data-animate="fade-up">
+          <p class="section-eyebrow-accent">Know Me Better</p>
+          <h2 class="section-title about-title">About Dd.</h2>
+
+          <div class="about-location-card">
+            <div class="about-location-icon">
+              <img src="https://www.figma.com/api/mcp/asset/c44007d5-5765-4e21-8c73-bd8be33dd2a8" alt="Location" />
+            </div>
+            <div>
+              <p class="about-location-title">Based in Coimbatore, India</p>
+              <p class="about-location-desc">Collaborating with fast-scaling Saas companies, mobile product team, and high-fashion agencies globally.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="about-right" data-animate="fade-up" data-delay="150">
+          <h3 class="about-quote">
+            I design digital experiences that are
+            <span class="about-quote-accent"> INTUITIVE, MEANINGFUL</span>
+            &nbsp;&amp; built to make an impact.
+          </h3>
+
+          <div class="about-bio">
+            <p>I'm <strong>Devadharshini Periyasamy</strong> — a UI/UX and visual designer focused on crafting modern digital experiences through clean interfaces, thoughtful interactions, and strong visual storytelling.</p>
+            <br />
+            <p>My work blends usability with aesthetics, combining UI/UX design, branding, and graphic design to create experiences that feel both functional and visually engaging.</p>
+            <br />
+            <p>I enjoy building designs that are minimal, immersive, and emotionally connected — whether it's a digital product, brand identity, or editorial composition.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Cards -->
+      <div class="info-cards-grid">
+        <div class="info-card" data-animate="fade-up" data-delay="0">
+          <div class="info-card-icon-wrap">
+            <img src="https://www.figma.com/api/mcp/asset/4e729423-1606-4cf8-a198-ba2b1f378b80" alt="" />
+          </div>
+          <p class="info-card-title">Research Driven</p>
+          <p class="info-card-desc">Understanding users, their needs and problems before crafting meaningful solutions.</p>
+          <p class="info-card-num">01</p>
+        </div>
+
+        <div class="info-card" data-animate="fade-up" data-delay="100">
+          <div class="info-card-icon-wrap">
+            <img src="https://www.figma.com/api/mcp/asset/0093397c-d338-41c3-b07e-725c47d4c285" alt="" />
+          </div>
+          <p class="info-card-title">Design System</p>
+          <p class="info-card-desc">Building consistent, scalable and flexible systems that brings clarity and efficiency.</p>
+          <p class="info-card-num">02</p>
+        </div>
+
+        <div class="info-card" data-animate="fade-up" data-delay="200">
+          <div class="info-card-icon-wrap">
+            <img src="https://www.figma.com/api/mcp/asset/7971b84a-8b9c-434a-9fe8-f84644dfae5e" alt="" />
+          </div>
+          <p class="info-card-title">Visual Storytelling</p>
+          <p class="info-card-desc">Combining emotion, clarity and aesthetics to communicate ideas that connect.</p>
+          <p class="info-card-num">03</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="contact" id="contact">
+    <div class="section-inner">
+      <p class="section-eyebrow-accent">Secure Engagement</p>
+      <h2 class="section-title contact-headline">
+        Let's create Something
+        <span class="contact-headline-accent"> Meaningful Together.</span>
+      </h2>
+      <p class="section-desc contact-desc">
+        Available for UI/UX, branding, and visual design collaborations. Open to freelance opportunities, collaborations, and creative projects worldwide.
+      </p>
+
+      <div class="contact-layout">
+        <!-- Left: Direct Contact -->
+        <div class="contact-info" data-animate="fade-up">
+          <p class="contact-direct-label">Direct Contact</p>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <img src="https://www.figma.com/api/mcp/asset/5f689e44-ab8f-4c9a-a212-2967a2246540" alt="Email" />
+            </div>
+            <div>
+              <p class="contact-item-sublabel">Official Email</p>
+              <a href="mailto:devapgk29081998@gmail.com" class="contact-item-value">devapgk29081998@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-divider"></div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <img src="https://www.figma.com/api/mcp/asset/ec91f99d-98c0-434c-ae0b-d0fe0c00893f" alt="Phone" />
+            </div>
+            <div>
+              <p class="contact-item-sublabel">Quick Contact</p>
+              <a href="tel:+919092701345" class="contact-item-value">+919092701345</a>
+            </div>
+          </div>
+
+          <div class="contact-divider"></div>
+
+          <div class="contact-item contact-item-link">
+            <div class="contact-item-icon">
+              <img src="https://www.figma.com/api/mcp/asset/5cd834d1-f99d-4028-9052-73de626ddf10" alt="Behance" />
+            </div>
+            <a href="https://behance.net" target="_blank" rel="noopener" class="contact-item-value">Behance</a>
+            <span class="contact-external-arrow">↗</span>
+          </div>
+
+          <div class="contact-divider"></div>
+
+          <div class="contact-item contact-item-link">
+            <div class="contact-item-icon">
+              <img src="https://www.figma.com/api/mcp/asset/7ec3bb13-9923-45af-ae88-fe251963d1d9" alt="LinkedIn" />
+            </div>
+            <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-item-value">LinkedIn</a>
+            <span class="contact-external-arrow">↗</span>
+          </div>
+
+          <div class="contact-divider"></div>
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="contact-form-wrap" data-animate="fade-up" data-delay="150">
+          <h3 class="form-title">Drop an Inquiry</h3>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" class="form-input" placeholder="e.g. Richard henry" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="e.g. richard@gmail.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="inquiryCategory">Inquiry Category</label>
+              <div class="select-wrap">
+                <select id="inquiryCategory" name="inquiryCategory" class="form-select" required>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Graphic Design">Graphic Design</option>
+                  <option value="Branding">Branding</option>
+                  <option value="Website Design">Website Design</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="select-arrow">▾</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">What can I Help You...</label>
+              <textarea id="message" name="message" class="form-textarea" rows="5" placeholder="Hello, I'm interested in discussing a project....." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span id="submitBtnText">Submit Inquiry</span>
+              <span id="submitBtnLoader" class="btn-loader" style="display:none"></span>
+            </button>
+
+            <div id="formSuccess" class="form-success" style="display:none">
+              ✓ Your inquiry has been submitted successfully! I'll get back to you soon.
+            </div>
+            <div id="formError" class="form-error" style="display:none">
+              Something went wrong. Please try again or email me directly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#home" class="footer-logo">Dd.</a>
+      <p class="footer-tagline">Product Designer &amp; Graphic Designer</p>
+      <a href="#home" class="btn-go-top" id="goTopBtn">Go to Top</a>
+    </div>
+  </footer>
+
+  <script>
+/* ═══════════════════════════════════════════════════
+   Dd. Portfolio — script.js
+═══════════════════════════════════════════════════ */
+
+const SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbwthVKV8mrLEkvXRx3TehevpgxNUIZ4E5y4Yw6GL8h31mKlrTvIgvi4BRpwK-rtcNzVrg/exec";
+
+/* ─────────────────────────────────────────
+   1. NAVBAR — scroll shrink + active link
+───────────────────────────────────────── */
+const navbar  = document.getElementById("navbar");
+const navLinks = document.querySelectorAll(".nav-link");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 20) {
+    navbar.style.background = "#19191d";
+  } else {
+    navbar.style.background = "#19191d";
+  }
+  updateActiveLink();
+});
+
+function updateActiveLink() {
+  const sections = ["home","projects","about","contact"];
+  let current = "home";
+  sections.forEach(id => {
+    const el = document.getElementById(id) || document.querySelector(`#${id}`);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= 120) current = id;
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+  });
+}
+
+/* ─────────────────────────────────────────
+   2. HAMBURGER MENU
+───────────────────────────────────────── */
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const navLinksEl   = document.getElementById("navLinks");
+
+hamburgerBtn.addEventListener("click", () => {
+  const isOpen = navLinksEl.classList.toggle("open");
+  hamburgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+
+  // Animate hamburger → X
+  const spans = hamburgerBtn.querySelectorAll("span");
+  if (isOpen) {
+    spans[0].style.transform = "translateY(7px) rotate(45deg)";
+    spans[1].style.opacity   = "0";
+    spans[2].style.transform = "translateY(-7px) rotate(-45deg)";
+  } else {
+    spans[0].style.transform = "";
+    spans[1].style.opacity   = "";
+    spans[2].style.transform = "";
+  }
+});
+
+// Close nav on link click (mobile)
+navLinksEl.querySelectorAll(".nav-link").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinksEl.classList.remove("open");
+    const spans = hamburgerBtn.querySelectorAll("span");
+    spans[0].style.transform = "";
+    spans[1].style.opacity   = "";
+    spans[2].style.transform = "";
+  });
+});
+
+/* ─────────────────────────────────────────
+   3. SCROLL ANIMATIONS (IntersectionObserver)
+───────────────────────────────────────── */
+const animTargets = document.querySelectorAll("[data-animate]");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const delay = parseInt(entry.target.dataset.delay || "0", 10);
+      setTimeout(() => entry.target.classList.add("is-visible"), delay);
+      observer.unobserve(entry.target);
+    });
+  },
+  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+);
+
+animTargets.forEach(el => observer.observe(el));
+
+/* ─────────────────────────────────────────
+   4. GO TO TOP BUTTON
+───────────────────────────────────────── */
+const goTopBtn = document.getElementById("goTopBtn");
+if (goTopBtn) {
+  goTopBtn.addEventListener("click", e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+/* ─────────────────────────────────────────
+   5. CONTACT FORM SUBMISSION
+───────────────────────────────────────── */
+const contactForm  = document.getElementById("contactForm");
+const submitBtn    = document.getElementById("submitBtn");
+const submitBtnText   = document.getElementById("submitBtnText");
+const submitBtnLoader = document.getElementById("submitBtnLoader");
+const formSuccess  = document.getElementById("formSuccess");
+const formError    = document.getElementById("formError");
+
+function showSuccess() {
+  formSuccess.style.display = "block";
+  formError.style.display   = "none";
+  contactForm.reset();
+}
+
+function showError() {
+  formError.style.display   = "block";
+  formSuccess.style.display = "none";
+}
+
+function setLoading(loading) {
+  if (loading) {
+    submitBtnText.style.display   = "none";
+    submitBtnLoader.style.display = "block";
+    submitBtn.disabled = true;
+  } else {
+    submitBtnText.style.display   = "";
+    submitBtnLoader.style.display = "none";
+    submitBtn.disabled = false;
+  }
+}
+
+contactForm.addEventListener("submit", e => {
+  e.preventDefault();
+
+  // Hide previous messages
+  formSuccess.style.display = "none";
+  formError.style.display   = "none";
+
+  // Collect form values
+  const fullName        = document.getElementById("fullName").value.trim();
+  const email           = document.getElementById("email").value.trim();
+  const inquiryCategory = document.getElementById("inquiryCategory").value.trim();
+  const message         = document.getElementById("message").value.trim();
+
+  // Basic validation
+  if (!fullName || !email || !message) {
+    formError.textContent = "Please fill in all required fields.";
+    formError.style.display = "block";
+    return;
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    formError.textContent = "Please enter a valid email address.";
+    formError.style.display = "block";
+    return;
+  }
+
+  setLoading(true);
+
+  const formData = {
+    fullName,
+    email,
+    inquiryCategory,
+    message,
+  };
+
+  const url =
+    SCRIPT_URL +
+    "?" +
+    new URLSearchParams(formData);
+
+  fetch(url, {
+    method: "GET",
+    mode: "no-cors",
+  })
+    .then(() => {
+      setLoading(false);
+      showSuccess();
+    })
+    .catch(() => {
+      setLoading(false);
+      showError();
+    });
+});
+
+/* ─────────────────────────────────────────
+   6. SMOOTH SCROLL for anchor links
+───────────────────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function (e) {
+    const targetId = this.getAttribute("href").replace("#", "");
+    if (!targetId) return;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    e.preventDefault();
+    const offset = 90; // navbar height
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+  });
+});
+
+/* ─────────────────────────────────────────
+   7. CARD HOVER GLOW (subtle CSS-backed)
+───────────────────────────────────────── */
+// Project cards get a subtle glow on hover — handled purely in CSS
+// Stat cards: small lift already in CSS
+
+/* ─────────────────────────────────────────
+   8. INITIALIZE
+───────────────────────────────────────── */
+updateActiveLink();
+  </script>
+</body>
+</html>
